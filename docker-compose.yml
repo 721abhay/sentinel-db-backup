@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  dbbackup-scheduler:
+    build: .
+    container_name: dbbackup-pro
+    volumes:
+      - ./backups:/app/backups
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+      - ./.env:/app/.env
+    env_file:
+      - .env
+    command: schedule --config config.yaml --cron "0 2 * * *"
+    restart: always
+
+  # Optional: Example of running a one-off backup container via compose
+  # docker-compose run backup-now
+  backup-now:
+    build: .
+    volumes:
+      - ./backups:/app/backups
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    command: backup --config config.yaml
+    profiles:
+      - tools

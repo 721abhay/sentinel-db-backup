@@ -1,0 +1,36 @@
+database:
+  type: mysql
+  host: localhost
+  port: 3306
+  user: backup_user
+  password: your_password_here
+  database: production_db
+
+backup:
+  type: full  # full, incremental, differential
+  compress: true
+  
+storage:
+  type: local  # local, s3, gcs, azure
+  local:
+    path: ./backups
+  s3:
+    bucket: my-backup-bucket
+    region: us-east-1
+  gcs:
+    bucket: my-gcs-bucket
+  azure:
+    container: my-container
+
+schedule:
+  enabled: false
+  cron: "0 2 * * *"  # Daily at 2 AM
+
+notifications:
+  slack:
+    enabled: false
+    webhook_url: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+
+logging:
+  level: INFO
+  file: ./logs/backup.log

@@ -1,0 +1,27 @@
+# Core Dependencies
+click>=8.1.0
+python-dotenv>=1.0.0
+PyYAML>=6.0
+APScheduler>=3.10.0
+requests>=2.31.0
+
+# Database Drivers
+pymysql>=1.1.0
+psycopg2-binary>=2.9.9
+pymongo>=4.6.0
+pymssql>=2.2.8
+
+# Cloud Storage
+boto3>=1.34.0
+google-cloud-storage>=2.14.0
+azure-storage-blob>=12.19.0
+
+# Compression
+# (gzip and tarfile are built-in)
+
+# Logging and Monitoring
+colorama>=0.4.6
+tqdm>=4.66.0
+
+# Utilities
+cryptography>=41.0.0
